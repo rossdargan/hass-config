@@ -74,6 +74,30 @@ command_line:
      json_attributes:
        - label_colors
      scan_interval: 200
+ - sensor:
+     name: MCRS washington-s telnet
+     unique_id: mcrs_3aad843af49a_telnet
+     command: "python3 /config/mcrs/mcrs_telnet.py --host 192.168.86.251 poll"
+     command_timeout: 60
+     scan_interval: 300
+     # State is the repeater's Wi-Fi signal; everything else is in the attributes.
+     value_template: "{{ value_json.wifi.rssi if value_json.wifi is defined else none }}"
+     unit_of_measurement: dBm
+     device_class: signal_strength
+     state_class: measurement
+     json_attributes:
+       - ok
+       - error
+       - ts
+       - elapsed
+       - wifi
+       - status
+       - neighbours
+       - mqtt
+       - radio
+       - ota
+       - identity
+       - partial
      
 rest_command:
 ### PREDBAT
@@ -532,6 +556,8 @@ input_text:
     initial: '{"text": "This is a test of the alexa actions custom skill. Did it work?", "event": "actionable.skill.test"}'
 
 shell_command:
+  # Runs one allow-listed repeater command; the script refuses anything else.
+  mcrs_telnet: "python3 /config/mcrs/mcrs_telnet.py --host 192.168.86.251 cmd {{ command }}"
   update_ha: "echo '/docker/homeassistant/up.sh' > cmdpipe"
   restart_ha: "echo 'docker restart home-assistant' > cmdpipe"
   pull_config: "echo '/docker/homeassistant/pull.sh' > cmdpipe"
