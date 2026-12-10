@@ -122,7 +122,10 @@ rest_command:
           (states('input_text.tesla_access_token_part2') or '') +
           (states('input_text.tesla_access_token_part3') or '') +
           (states('input_text.tesla_access_token_part4') or '') +
-          (states('input_text.tesla_access_token_part5') or '') }}
+          (states('input_text.tesla_access_token_part5') or '') +
+          (states('input_text.tesla_access_token_part_6') or '') +
+          (states('input_text.tesla_access_token_part_7') or '') +
+          (states('input_text.tesla_access_token_part_8') or '') }}
 
   tesla_api_get_current_tariff:
     url: "https://fleet-api.prd.eu.vn.cloud.tesla.com/api/1/energy_sites/{{ states('input_text.tesla_energy_site_id') }}/tariff_rate"
@@ -133,7 +136,10 @@ rest_command:
           (states('input_text.tesla_access_token_part2') or '') +
           (states('input_text.tesla_access_token_part3') or '') +
           (states('input_text.tesla_access_token_part4') or '') +
-          (states('input_text.tesla_access_token_part5') or '') }}
+          (states('input_text.tesla_access_token_part5') or '') +
+          (states('input_text.tesla_access_token_part_6') or '') +
+          (states('input_text.tesla_access_token_part_7') or '') +
+          (states('input_text.tesla_access_token_part_8') or '') }}
 
   # Peak (export) window runs from the current half hour to Predbat's planned
   # export end (predbat.best_export_end); falls back to 60 minutes. Handles midnight.
@@ -146,7 +152,10 @@ rest_command:
           (states('input_text.tesla_access_token_part2') or '') +
           (states('input_text.tesla_access_token_part3') or '') +
           (states('input_text.tesla_access_token_part4') or '') +
-          (states('input_text.tesla_access_token_part5') or '') }}
+          (states('input_text.tesla_access_token_part5') or '') +
+          (states('input_text.tesla_access_token_part_6') or '') +
+          (states('input_text.tesla_access_token_part_7') or '') +
+          (states('input_text.tesla_access_token_part_8') or '') }}
       Content-Type: application/json
     payload: >
       {% set n = now() %}
@@ -269,7 +278,10 @@ rest_command:
           (states('input_text.tesla_access_token_part2') or '') +
           (states('input_text.tesla_access_token_part3') or '') +
           (states('input_text.tesla_access_token_part4') or '') +
-          (states('input_text.tesla_access_token_part5') or '') }}
+          (states('input_text.tesla_access_token_part5') or '') +
+          (states('input_text.tesla_access_token_part_6') or '') +
+          (states('input_text.tesla_access_token_part_7') or '') +
+          (states('input_text.tesla_access_token_part_8') or '') }}
       Content-Type: application/json
     payload: >
       {
